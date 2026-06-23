@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السبحة الإلكترونية | صدقة جارية</title>
+    <style>
+        :root {
+            --primary: #1b5e20;
+            --primary-light: #4c8c4a;
+            --accent: #ffd700;
+            --bg-gradient: linear-gradient(135deg, #112211 0%, #1e3f20 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #222;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: var(--card-bg);
+            padding: 35px 25px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary));
+        }
+
+        h2 { 
+            color: var(--primary); 
+            font-size: 1.8rem;
+            margin-bottom: 8px; 
+        }
+
+        .dedication { 
+            color: #555; 
+            font-size: 0.9rem; 
+            line-height: 1.6;
+            margin-bottom: 30px;
+            background: rgba(0,0,0,0.03);
+            padding: 10px;
+            border-radius: 12px;
+            border-right: 4px solid var(--primary);
+        }
+        .dedication strong { color: #000; font-size: 0.95rem; }
+
+        .dhikr-switcher {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f0f4f1;
+            padding: 12px 15px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .dhikr-text { 
+            font-size: 1.4rem; 
+            color: var(--primary); 
+            font-weight: 600;
+            flex-grow: 1;
+            min-height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            cursor: pointer;
+            padding: 0 10px;
+        }
+
+        .counter-box {
+            position: relative;
+            margin: 25px 0;
+        }
+
+        .counter { 
+            font-size: 5rem; 
+            font-weight: 800; 
+            color: #111; 
+            font-family: 'Courier New', Courier, monospace;
+            line-height: 1;
+        }
+
+        .total-count {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--primary) 0%, #0f4013 100%);
+            color: white; 
+            border: none; 
+            padding: 20px;
+            font-size: 1.8rem; 
+            border-radius: 50%; 
+            width: 140px; 
+            height: 140px;
+            cursor: pointer; 
+            box-shadow: 0 10px 25px rgba(27, 94, 32, 0.4);
+            transition: transform 0.1s ease;
+            font-weight: bold;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn-main:active { 
+            transform: scale(0.92); 
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-action { 
+            background: #e8eee9; 
+            border: none; 
+            padding: 10px 25px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .btn-reset { color: #c62828; background: #ffebee; }
+        .btn-reset:hover { background: #ffcdd2; }
+
+        @keyframes gold-flash {
+            0% { background-color: rgba(255, 215, 0, 0.4); }
+            100% { background-color: var(--card-bg); }
+        }
+        .flash-target {
+            animation: gold-flash 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainCard">
+    <h2>السبحة الإلكترونية</h2>
+    <div class="dedication">
+        صدقة جارية عن روح المغفور له بإذن الله<br>
+        <strong>الحاج أحمد عبد الحميد أحمد فرج</strong>
+    </div>
+    
+    <div class="dhikr-switcher">
+        <button class="nav-btn" onclick="changeDhikr(-1)">❯</button>
+        <div class="dhikr-text" id="dhikr">سُبْحَانَ اللَّهِ</div>
+        <button class="nav-btn" onclick="changeDhikr(1)">❮</button>
+    </div>
+
+    <div class="counter-box">
+        <div class="counter" id="count">0</div>
+        <div class="total-count">الإجمالي الكلي: <span id="totalCount">0</span></div>
+    </div>
+    
+    <button class="btn-main" id="clickBtn" onclick="increment()">اضغط</button>
+    
+    <div class="controls-row">
+        <button class="btn-action btn-reset" onclick="resetCounter()">إعادة ضبط العداد</button>
+    </div>
+</div>
+
+<script>
+    const phrases = [
+        "سُبْحَانَ اللَّهِ", 
+        "الْحَمْدُ لِلَّهِ", 
+        "لَا إِلَهَ إِلَّا اللَّهُ", 
+        "اللَّهُ أَكْبَرُ", 
+        "أَسْتَغْفِرُ اللَّهَ",
+        "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "صَلَّى اللَّهُ عَلَى مُحَمَّدٍ"
+    ];
+    
+    let count = parseInt(localStorage.getItem('rosary_count')) || 0;
+    let totalCount = parseInt(localStorage.getItem('rosary_total')) || 0;
+    let phraseIndex = parseInt(localStorage.getItem('rosary_index')) || 0;
+
+    function updateDisplay() {
+        document.getElementById('count').innerText = count;
+        document.getElementById('totalCount').innerText = totalCount;
+        document.getElementById('dhikr').innerText = phrases[phraseIndex];
+        
+        localStorage.setItem('rosary_count', count);
+        localStorage.setItem('rosary_total', totalCount);
+        localStorage.setItem('rosary_index', phraseIndex);
+    }
+
+    function increment() {
+        count++;
+        totalCount++;
+        
+        // اهتزاز خفيف للموبايل فقط (بدون أي صوت)
+        if (navigator.vibrate) {
+            navigator.vibrate(15); 
+        }
+
+        if (count === 33) {
+            triggerTargetEffect();
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            count = 0; 
+        }
+
+        updateDisplay();
+    }
+
+    function changeDhikr(direction) {
+        phraseIndex = (phraseIndex + direction + phrases.length) % phrases.length;
+        count = 0; 
+        updateDisplay();
+    }
+
+    function triggerTargetEffect() {
+        const card = document.getElementById('mainCard');
+        card.classList.add('flash-target');
+        if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+        setTimeout(() => {
+            card.classList.remove('flash-target');
+        }, 600);
+    }
+
+    function resetCounter() {
+        if(confirm("هل تريد بالتأكيد إعادة ضبط العدادات إلى الصفر؟")) {
+            count = 0;
+            totalCount = 0;
+            phraseIndex = 0;
+            updateDisplay();
+        }
+    }
+
+    // التحديث الأول عند فتح الصفحة
+    updateDisplay();
+</script>
+
+</body>
+</html>
